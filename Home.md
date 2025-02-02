@@ -111,3 +111,27 @@ spec:
       port: 8000
       targetPort: 8000
 ```
+
+# Route YAML
+
+```yaml
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: fastapi-kafka-postgresql
+  namespace: bitroid-dev
+spec:
+  path: /
+  to:
+    name: fastapi-kafka-postgresql
+    weight: 100
+    kind: Service
+  host: ''
+  tls:
+    insecureEdgeTerminationPolicy: ''
+    termination: edge
+  port:
+    targetPort: 8000
+  alternateBackends: []
+
+```
