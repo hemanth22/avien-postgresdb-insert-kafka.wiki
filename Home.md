@@ -59,3 +59,20 @@ spec:
       maxUnavailable: 25%
   paused: false
 ```
+
+# Service YAML
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-kafka-postgresql
+  namespace: bitroid-dev
+spec:
+  selector:
+    app: fastapi-kafka-postgresql
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+```
